@@ -10,6 +10,5 @@ and diff the output:
     node client.js PORT localhost
     node bin.js PORT polling      # or websocket
 
-Needs `socket.io-client@1.2.0` (run with Node 6).  Setting `ACK=1` makes one
-client emit with an acknowledgement callback; the Node reflector crashes on
-that, the Python reflector only drops the client.
+Needs `socket.io-client@1.2.0` (run with Node 6).  Setting `ACK=1` makes one client emit with an acknowledgement callback
+(the reflector does not support acknowledgements).
