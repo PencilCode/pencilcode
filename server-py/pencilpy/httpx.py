@@ -11,7 +11,7 @@ from . import jsrt
 from .jsrt import JSError, utf8
 
 STATUS_TEXT = {
-    200: 'OK', 204: 'No Content', 301: 'Moved Permanently', 304: 'Not Modified',
+    200: 'OK', 302: 'Redirect', 204: 'No Content', 301: 'Moved Permanently', 304: 'Not Modified',
     400: 'Bad Request', 403: 'Forbidden', 404: 'Not Found',
     413: 'Payload Too Large', 416: 'Range Not Satisfiable',
     500: 'Internal Server Error',

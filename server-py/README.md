@@ -1,25 +1,14 @@
-# server-py
+# pencilpy: Python 3 replacement for the Pencil Code `pencils` backend
 
-A Python 3 implementation of the `pencils` backend (`/load`, `/save`, `/code`,
-`/home`, `/run`, `/print`, `/thumb`, `/log`), using only the standard library.
-It reads and writes the same data directory and returns the same responses as
-`server/`.
+Stdlib only. `python3 -m pencilpy.server --datadir D --cachedir C --port 8816`,
+or `gunicorn 'pencilpy.server:wsgi_app()'` with PENCIL_DATADIR / PENCIL_CACHEDIR.
 
-    python3 -m pencilpy.server --datadir DATA --cachedir CACHE --port 8816
+Tests (need the Node 6.17.1 reference from ../pencilcode-harness):
+    python3 tests/difftest.py --pristine DATA --node-bin NODE --ref-dir REF --work W --scenario reads|writes|fuzz|all
+    python3 tests/test_path_safety.py
 
-or under gunicorn / uwsgi:
+Spec: ../pencilcode-api-spec.md. Intended home: `server-py/` in PencilCode/pencilcode
+(not pushed: do it after the Node servers are replaced; see the spec, section 5).
 
-    PENCIL_DATADIR=... PENCIL_CACHEDIR=... gunicorn 'pencilpy.server:wsgi_app()'
-
-## Tests
-
-`tests/difftest.py` starts the Node server (Node 6, Express 4.16 as pinned in
-`npm-shrinkwrap.json`) and this server, each on its own copy of a data
-directory, sends the same requests to both and compares status, headers,
-bodies and the final file trees:
-
-    python3 tests/difftest.py --pristine DATA --node-bin NODE --ref-dir SERVER_CHECKOUT \
-        --work WORKDIR --scenario reads|writes|fuzz|all
-
-`tests/test_path_safety.py` checks that file names and keys stay inside the
-owner's directory.
+`tests/test_fish.py` exercises the webhook listener; `tests/socket/` compares
+the reflector with the Node one (see its README).

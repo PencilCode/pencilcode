@@ -12,7 +12,8 @@ MAX_BODY = 10 * 1024 * 1024
 
 _STATIC_EXT = re.compile(r'\.(?:png|gif|jpg|jpeg|ico|bmp|pdf)\Z')
 _SITE_RE = re.compile(r'(?:(.*)\.)?([^.]*.{8})\Z')
-_MOUNTS = ('load', 'save', 'code', 'home', 'run', 'print', 'thumb', 'log')
+_MOUNTS = ('load', 'save', 'code', 'home', 'run', 'print', 'thumb', 'log',
+           'img')
 
 
 class Config(object):
@@ -90,6 +91,9 @@ class App(object):
                 self._static_user_data(req, res, mount, rel_url)
         elif mount == 'thumb':
             self._thumb(req, res, rel_url)
+        elif mount == 'img':
+            from .img import handle_img
+            handle_img(req, res, self.cfg)
         elif mount == 'log':
             res.status = 204
             res.send(None)
